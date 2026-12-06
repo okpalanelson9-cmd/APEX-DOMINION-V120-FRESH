@@ -1,0 +1,27 @@
+
+name: Compile MT5 MQ5 files
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  compile:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Compile MT5 files
+        uses: psyb0t/docker-mql-compiler@v0.5.5
+        with:
+          paths: .
+
+      - name: Upload EX5 files
+        uses: actions/upload-artifact@v4
+        with:
+          name: APEX-DOMINION-V120-EX5-files
+          path: '**/*.ex5'
+          if-no-files-found: error
